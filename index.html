@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Drone Logbook</title>
 <style>
   /* ============ Design tokens ============ */
@@ -27,31 +27,30 @@
     --radius-lg:18px;
     --radius-md:14px;
     --radius-sm:10px;
-    --shadow-card: 0 4px 16px rgba(18,32,61,0.06), 0 1px 3px rgba(18,32,61,0.06);
-    --shadow-pop: 0 10px 30px rgba(18,32,61,0.18);
-    --font-display: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
-    --font-body: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --shadow-card: 0 4px 16px rgba(18,32,61,0.04);
+    --shadow-pop: 0 10px 30px rgba(18,32,61,0.15);
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   }
 
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  html,body{margin:0;padding:0; width:100%; overflow-x:hidden;}
   body{
     font-family: var(--font-body);
-    background: linear-gradient(180deg, var(--sky) 0%, var(--white) 220px);
+    background: #f7f9fc;
     color: var(--ink-900);
     min-height:100vh;
-    -webkit-tap-highlight-color: transparent;
+    padding-bottom: 90px; /* Space for sticky bottom tab bar */
   }
 
-  /* ============ Header ============ */
+  /* ============ Mobile Header ============ */
   header.app-header{
     position:sticky;
     top:0;
-    z-index:50;
+    z-index:100;
     background: linear-gradient(135deg, var(--blue-700), var(--blue-500));
     color:#fff;
-    padding: 18px 20px 14px;
-    box-shadow: 0 6px 20px rgba(18,66,160,0.25);
+    padding: 16px 16px 14px;
+    box-shadow: 0 4px 12px rgba(18,66,160,0.15);
   }
   .header-row{
     display:flex;
@@ -59,137 +58,132 @@
     gap:12px;
   }
   .drone-icon{
-    width:42px;
-    height:42px;
+    width:36px;
+    height:36px;
     flex-shrink:0;
   }
   .header-text h1{
     margin:0;
-    font-size:20px;
+    font-size:18px;
     font-weight:700;
     letter-spacing:0.2px;
   }
   .header-text p{
-    margin:2px 0 0;
-    font-size:12.5px;
+    margin:1px 0 0;
+    font-size:12px;
     color: rgba(255,255,255,0.85);
-    font-weight:500;
   }
 
-  /* ============ Tab nav ============ */
-  nav.tabs{
-    position:sticky;
-    top:72px;
-    z-index:49;
-    display:flex;
-    gap:8px;
-    padding:10px 16px;
-    background: var(--white);
-    border-bottom: 1px solid var(--line);
-  }
-  .tab-btn{
-    flex:1;
-    min-height:50px;
-    border:none;
-    border-radius: var(--radius-md);
-    background: var(--blue-50);
-    color: var(--blue-700);
-    font-size:16px;
-    font-weight:700;
-    cursor:pointer;
-    transition: background .2s ease, color .2s ease, transform .12s ease;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-  }
-  .tab-btn svg{ width:20px; height:20px; }
-  .tab-btn.active{
-    background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
-    color:#fff;
-    box-shadow: 0 6px 16px rgba(26,102,224,0.35);
-  }
-  .tab-btn:active{ transform: scale(0.97); }
-
-  /* ============ Layout ============ */
+  /* ============ App Container Layout ============ */
   main{
-    max-width: 560px;
-    margin: 0 auto;
-    padding: 18px 16px 60px;
+    max-width: 100%;
+    padding: 16px 12px;
   }
-  .page{ display:none; animation: fadeIn .28s ease; }
+  .page{ display:none; animation: mobileSlideIn .25s ease-out; }
   .page.active{ display:block; }
-  @keyframes fadeIn{
-    from{ opacity:0; transform: translateY(6px); }
+  
+  @keyframes mobileSlideIn{
+    from{ opacity:0; transform: translateY(8px); }
     to{ opacity:1; transform: translateY(0); }
   }
 
   /* ============ Cards ============ */
   .card{
     background: var(--white);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-md);
     box-shadow: var(--shadow-card);
-    padding: 20px;
-    margin-bottom: 18px;
+    padding: 16px;
+    margin-bottom: 14px;
     border: 1px solid var(--line);
   }
   .card h2{
-    margin:0 0 4px;
-    font-size:17px;
-    font-weight:800;
-    color: var(--ink-900);
+    margin:0 0 3px;
+    font-size:16px;
+    font-weight:700;
   }
   .card .sub{
-    margin:0 0 16px;
-    font-size:13px;
+    margin:0 0 14px;
+    font-size:12px;
     color: var(--ink-400);
-    font-weight:500;
   }
 
-  /* ============ Form ============ */
-  .field{ margin-bottom:14px; }
+  /* ============ Section Divider ============ */
+  .sub-section{
+    border-top: 1px dashed var(--line);
+    margin: 16px 0;
+    padding-top: 14px;
+  }
+  .sub-section-title{
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-600);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ============ Forms & Inputs ============ */
+  .field{ margin-bottom:12px; }
   .field label{
     display:block;
-    font-size:13.5px;
-    font-weight:700;
+    font-size:13px;
+    font-weight:600;
     color: var(--ink-600);
-    margin-bottom:6px;
+    margin-bottom:4px;
   }
   .field .req{ color: var(--red-600); }
   .field input,
+  .field select,
   .field textarea{
     width:100%;
-    min-height:50px;
-    font-size:18px;
-    padding: 10px 14px;
+    min-height:46px;
+    font-size:15px;
+    padding: 10px 12px;
     border: 1.5px solid var(--line);
     border-radius: var(--radius-sm);
     background: var(--blue-50);
     color: var(--ink-900);
     font-family: inherit;
-    transition: border-color .15s ease, background .15s ease;
+    -webkit-appearance: none;
+    transition: border-color .15s ease;
   }
-  .field textarea{ min-height:70px; resize:vertical; }
+  .field select{
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a5975' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 14px;
+    padding-right: 32px;
+  }
+  .field textarea{ min-height:65px; resize:vertical; }
   .field input:focus,
+  .field select:focus,
   .field textarea:focus{
     outline:none;
     border-color: var(--blue-500);
     background: var(--white);
   }
-  .field input.err{ border-color: var(--red-600); background: var(--red-100); }
+  .field input.err, .field select.err{ border-color: var(--red-600); background: var(--red-100); }
+  
   .error-msg{
     display:none;
-    font-size:12.5px;
+    font-size:12px;
     color: var(--red-600);
     font-weight:600;
-    margin-top:5px;
+    margin-top:4px;
   }
   .error-msg.show{ display:block; }
 
   .row-2{
     display:grid;
     grid-template-columns: 1fr 1fr;
-    gap:12px;
+    gap:10px;
+  }
+
+  /* 12-Hour Dropdown Grid Configuration */
+  .time-picker-12h{
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 1fr;
+    gap: 4px;
   }
 
   .duration-box{
@@ -198,274 +192,211 @@
     justify-content:space-between;
     background: var(--blue-100);
     border-radius: var(--radius-sm);
-    padding: 12px 16px;
-    margin-bottom:14px;
+    padding: 10px 14px;
+    margin-bottom:12px;
   }
   .duration-box.green{ background: var(--green-100); }
-  .duration-box .d-label{
-    font-size:13.5px;
-    font-weight:700;
-    color: var(--ink-600);
-  }
-  .duration-box .d-value{
-    font-size:20px;
-    font-weight:800;
-    color: var(--blue-700);
-    font-variant-numeric: tabular-nums;
-  }
+  .duration-box .d-label{ font-size:13px; font-weight:600; color: var(--ink-600); }
+  .duration-box .d-value{ font-size:18px; font-weight:700; color: var(--blue-700); }
   .duration-box.green .d-value{ color: var(--green-700); }
 
-  /* ============ Buttons ============ */
+  /* ============ Dynamic Native Sublists ============ */
+  .sub-list{ margin: 8px 0 12px; padding: 0; list-style: none; }
+  .sub-list-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--blue-50);
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .sub-list-item .remove-btn{
+    background: none;
+    border: none;
+    color: var(--red-600);
+    font-weight: 700;
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+
+  /* ============ Mobile-First Buttons ============ */
   .btn{
     width:100%;
-    min-height:52px;
-    font-size:18px;
-    font-weight:800;
+    min-height:48px;
+    font-size:16px;
+    font-weight:700;
     border:none;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     cursor:pointer;
-    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
     display:flex;
     align-items:center;
     justify-content:center;
     gap:8px;
+    user-select: none;
   }
-  .btn:active{ transform: scale(0.97); }
-  .btn-primary{
-    background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
-    color:#fff;
-    box-shadow: 0 8px 18px rgba(26,102,224,0.32);
-  }
-  .btn-success{
-    background: linear-gradient(135deg, var(--green-700), var(--green-600));
-    color:#fff;
-    box-shadow: 0 8px 18px rgba(21,128,73,0.30);
-  }
-  .btn-outline{
-    background: var(--white);
-    color: var(--blue-700);
-    border: 1.5px solid var(--blue-500);
-    min-height:48px;
-    font-size:15.5px;
-  }
+  .btn:active{ transform: scale(0.98); background-opacity: 0.9; }
+  .btn-primary{ background: linear-gradient(135deg, var(--blue-600), var(--blue-500)); color:#fff; }
+  .btn-success{ background: linear-gradient(135deg, var(--green-700), var(--green-600)); color:#fff; }
+  .btn-outline{ background: var(--white); color: var(--blue-700); border: 1.5px solid var(--blue-500); min-height:44px; font-size:14px; }
   .btn-outline.green-outline{ color: var(--green-700); border-color: var(--green-600); }
-  .btn-secondary-row{
-    margin-top:10px;
-  }
+  .btn-secondary-row{ margin-top:8px; }
 
-  /* ============ Toast ============ */
-  #toast{
-    position: fixed;
-    left:50%;
-    bottom:26px;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--ink-900);
-    color:#fff;
-    padding: 13px 22px;
-    border-radius: 999px;
-    font-size:15px;
-    font-weight:700;
-    box-shadow: var(--shadow-pop);
-    opacity:0;
-    pointer-events:none;
-    transition: opacity .25s ease, transform .25s ease;
-    z-index: 200;
-    max-width: 88%;
-    text-align:center;
-  }
-  #toast.show{
-    opacity:1;
-    transform: translateX(-50%) translateY(0);
-  }
-  #toast.success{ background: var(--green-700); }
-  #toast.info{ background: var(--blue-700); }
-
-  /* ============ History ============ */
+  /* ============ History Layout Cards ============ */
   .history-header{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    margin: 22px 0 12px;
+    margin: 18px 4px 10px;
   }
-  .history-header h2{
-    margin:0;
-    font-size:17px;
-    font-weight:800;
-  }
-  .count-pill{
-    background: var(--blue-100);
-    color: var(--blue-700);
-    font-size:12.5px;
-    font-weight:800;
-    padding: 4px 11px;
-    border-radius: 999px;
-  }
+  .history-header h2{ margin:0; font-size:15px; font-weight:700; }
+  .count-pill{ background: var(--blue-100); color: var(--blue-700); font-size:12px; font-weight:700; padding: 2px 10px; border-radius: 999px; }
   .count-pill.green{ background: var(--green-100); color: var(--green-700); }
 
   .empty-state{
     text-align:center;
-    padding: 34px 16px;
+    padding: 24px 12px;
     color: var(--ink-400);
-    font-size:14.5px;
+    font-size:13px;
     background: var(--white);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-md);
     border: 1.5px dashed var(--line);
   }
 
   .record-card{
     background: var(--white);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
-    padding: 16px 18px;
-    margin-bottom: 14px;
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 12px;
     border: 1px solid var(--line);
     border-left: 4px solid var(--blue-500);
-    animation: fadeIn .25s ease;
   }
   .record-card.battery{ border-left-color: var(--green-600); }
-  .record-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    margin-bottom:10px;
-  }
-  .record-name{
-    font-size:16.5px;
-    font-weight:800;
-    color: var(--ink-900);
-  }
-  .record-date{
-    font-size:12.5px;
-    color: var(--ink-400);
-    font-weight:600;
-    margin-top:2px;
-  }
+  .record-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; }
+  .record-name{ font-size:15px; font-weight:700; color: var(--ink-900); }
+  .record-date{ font-size:12px; color: var(--ink-400); margin-top:2px; }
+  
+  .duration-container{ display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
   .duration-chip{
     background: var(--blue-100);
     color: var(--blue-700);
-    font-weight:800;
-    font-size:13.5px;
-    padding: 5px 12px;
+    font-weight:700;
+    font-size:12px;
+    padding: 3px 8px;
     border-radius: 999px;
     white-space:nowrap;
-    font-variant-numeric: tabular-nums;
   }
   .duration-chip.green{ background: var(--green-100); color: var(--green-700); }
 
-  .record-grid{
-    display:grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 14px;
-    margin-bottom:14px;
-  }
-  .record-item .k{
-    font-size:11.5px;
-    text-transform:uppercase;
-    letter-spacing:0.4px;
-    color: var(--ink-400);
-    font-weight:700;
-    margin-bottom:2px;
-  }
-  .record-item .v{
-    font-size:14.5px;
-    color: var(--ink-900);
-    font-weight:600;
-  }
+  .record-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-bottom:12px; }
+  .record-item .k{ font-size:11px; text-transform:uppercase; color: var(--ink-400); font-weight:600; margin-bottom:1px; }
+  .record-item .v{ font-size:13.5px; color: var(--ink-900); font-weight:500; }
   .record-item.full{ grid-column: 1 / -1; }
 
-  .record-actions{
-    display:flex;
-    gap:10px;
-  }
-  .record-actions button{
-    flex:1;
-    min-height:44px;
-    font-size:14.5px;
-    font-weight:700;
-    border-radius: var(--radius-sm);
-    border:none;
-    cursor:pointer;
-    transition: transform .12s ease, opacity .12s ease;
-  }
-  .record-actions button:active{ transform: scale(0.96); }
+  .nested-flights{ background: var(--blue-50); padding: 8px 10px; border-radius: var(--radius-sm); margin-top: 4px; }
+  .nested-flight-row{ display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-600); padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .nested-flight-row:last-child{ border-bottom: none; }
+
+  .record-actions{ display:flex; gap:8px; margin-top: 6px; }
+  .record-actions button{ flex:1; min-height:38px; font-size:13px; font-weight:600; border-radius: var(--radius-sm); border:none; cursor:pointer; }
   .btn-edit{ background: var(--blue-100); color: var(--blue-700); }
   .btn-delete{ background: var(--red-100); color: var(--red-600); }
 
-  /* ============ Export button row ============ */
-  .export-row{ margin-top: 6px; margin-bottom: 4px; }
+  /* ============ Persistent Sticky Mobile Footer Tabs ============ */
+  nav.mobile-nav-bar{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    display: flex;
+    z-index: 200;
+    padding-bottom: viewport-fit(safe-area-inset-bottom);
+    box-shadow: 0 -4px 16px rgba(18,32,61,0.06);
+  }
+  .nav-item{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    color: var(--ink-600);
+    font-size: 11px;
+    font-weight: 600;
+    gap: 4px;
+    padding: 6px 0;
+  }
+  .nav-item svg{ width: 20px; height: 20px; transition: transform 0.2s ease; }
+  .nav-item.active{ color: var(--blue-600); }
+  .nav-item.active svg{ transform: scale(1.05); stroke: var(--blue-600); fill: rgba(26,102,224,0.05); }
 
-  /* ============ Modal (delete confirm) ============ */
+  /* ============ Mobile Modals & Toasts ============ */
+  #toast{
+    position: fixed;
+    left:50%;
+    bottom:80px; /* Elevated above bottom sticky tab bar navigation */
+    transform: translateX(-50%) translateY(10px);
+    background: var(--ink-900);
+    color:#fff;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size:13px;
+    font-weight:600;
+    box-shadow: var(--shadow-pop);
+    opacity:0;
+    pointer-events:none;
+    transition: all .2s ease;
+    z-index: 300;
+    width: max-content;
+    max-width: 90%;
+    text-align:center;
+  }
+  #toast.show{ opacity:1; transform: translateX(-50%) translateY(0); }
+  #toast.success{ background: var(--green-700); }
+  #toast.info{ background: var(--blue-700); }
+
   .modal-overlay{
     position: fixed;
     inset:0;
-    background: rgba(12,20,40,0.5);
+    background: rgba(12,20,40,0.4);
     display:none;
     align-items:flex-end;
     justify-content:center;
-    z-index:100;
-    animation: fadeIn .2s ease;
+    z-index:400;
   }
   .modal-overlay.show{ display:flex; }
   .modal-box{
     background: var(--white);
     width:100%;
-    max-width: 560px;
-    border-radius: 22px 22px 0 0;
-    padding: 26px 22px 30px;
-    box-shadow: 0 -10px 30px rgba(0,0,0,0.2);
-    animation: slideUp .25s ease;
+    border-radius: 16px 16px 0 0;
+    padding: 20px 16px 30px;
+    box-shadow: 0 -8px 24px rgba(0,0,0,0.15);
+    animation: mobileSlideUp 0.2s ease-out;
   }
-  @keyframes slideUp{
-    from{ transform: translateY(30px); opacity:0; }
-    to{ transform: translateY(0); opacity:1; }
-  }
-  .modal-box h3{
-    margin:0 0 8px;
-    font-size:18px;
-    font-weight:800;
-  }
-  .modal-box p{
-    margin:0 0 20px;
-    font-size:14.5px;
-    color: var(--ink-600);
-    line-height:1.5;
-  }
-  .modal-actions{
-    display:flex;
-    gap:12px;
-  }
-  .modal-actions button{
-    flex:1;
-    min-height:50px;
-    font-size:16px;
-    font-weight:800;
-    border-radius: var(--radius-md);
-    border:none;
-    cursor:pointer;
-  }
-  .btn-cancel{ background: var(--blue-50); color: var(--ink-600); }
-  .btn-confirm-delete{ background: var(--red-600); color:#fff; }
+  @keyframes mobileSlideUp{ from{ transform: translateY(100%); } to{ transform: translateY(0); } }
+  .modal-box h3{ margin:0 0 6px; font-size:16px; font-weight:700; }
+  .modal-box p{ margin:0 0 16px; font-size:13.5px; color: var(--ink-600); line-height:1.4; }
+  .modal-actions{ display:flex; gap:10px; }
+  .modal-actions button{ flex:1; min-height:46px; font-size:15px; font-weight:700; border-radius: var(--radius-sm); border:none; }
 
-  footer.app-footer{
-    text-align:center;
-    padding: 10px 20px 30px;
-    color: var(--ink-400);
-    font-size:12px;
-    font-weight:500;
-  }
-
-  @media (max-width:340px){
-    .record-grid{ grid-template-columns: 1fr; }
+  /* High density layout structural overrides */
+  @media (max-width:360px) {
+    .time-picker-12h { grid-template-columns: 1fr; gap: 4px; }
+    .row-2 { grid-template-columns: 1fr; gap: 0; }
   }
 </style>
 </head>
 <body>
 
-<!-- ============ Header ============ -->
 <header class="app-header">
   <div class="header-row">
     <svg class="drone-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- Drone icon: body + 4 arms + propellers -->
       <line x1="14" y1="14" x2="26" y2="26" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
       <line x1="50" y1="14" x2="38" y2="26" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
       <line x1="14" y1="50" x2="26" y2="38" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
@@ -479,31 +410,18 @@
     </svg>
     <div class="header-text">
       <h1>Drone Logbook</h1>
-      <p>Offline flight &amp; battery tracker</p>
+      <p>Flight &amp; Battery System</p>
     </div>
   </div>
 </header>
-
-<!-- ============ Tab Navigation ============ -->
-<nav class="tabs">
-  <button class="tab-btn active" id="tabBtnFlight" onclick="switchTab('flight')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16.1A5 5 0 0 1 5.9 20"/><path d="M2 12.05A9 9 0 0 1 9.95 20"/><path d="M2 8V6a2 2 0 0 1 2-2h2"/><line x1="2" y1="20" x2="2" y2="20"/><path d="M17 3a3 3 0 0 1 3 3v3"/><path d="M13 21a9 9 0 0 0 8-8"/></svg>
-    Flight Log
-  </button>
-  <button class="tab-btn" id="tabBtnBattery" onclick="switchTab('battery')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="10" x2="23" y2="14"/><rect x="4" y="9" width="6" height="6" fill="currentColor" stroke="none"/></svg>
-    Battery Log
-  </button>
-</nav>
 
 <main>
 
   <!-- ============ PAGE 1: FLIGHT LOG ============ -->
   <section class="page active" id="page-flight">
-
     <div class="card">
       <h2 id="flightFormTitle">New Flight Entry</h2>
-      <p class="sub">Fill in the details below to log a flight</p>
+      <p class="sub">Fill in flight details</p>
 
       <form id="flightForm" novalidate>
         <input type="hidden" id="flightEditId">
@@ -527,21 +445,28 @@
         </div>
 
         <div class="field">
-          <label for="areaCovered">Area Covered (acres / sq.m)</label>
-          <input type="number" id="areaCovered" placeholder="e.g. 12" min="0" step="any">
+          <label for="areaCovered">Area Covered</label>
+          <input type="number" id="areaCovered" placeholder="Acres / sq.m" min="0" step="any">
         </div>
 
-        <div class="row-2">
-          <div class="field">
-            <label for="takeoffTime">Takeoff Time <span class="req">*</span></label>
-            <input type="time" id="takeoffTime">
-          </div>
-          <div class="field">
-            <label for="landingTime">Landing Time <span class="req">*</span></label>
-            <input type="time" id="landingTime">
+        <div class="field">
+          <label>Takeoff Time <span class="req">*</span></label>
+          <div class="time-picker-12h" data-preview="flight">
+            <select id="fTakeoffHr"></select>
+            <select id="fTakeoffMin"></select>
+            <select id="fTakeoffAmPm"><option value="AM">AM</option><option value="PM">PM</option></select>
           </div>
         </div>
-        <div class="error-msg" id="err-flightTimes">Landing time must be required and after takeoff time.</div>
+        
+        <div class="field">
+          <label>Landing Time <span class="req">*</span></label>
+          <div class="time-picker-12h" data-preview="flight">
+            <select id="fLandingHr"></select>
+            <select id="fLandingMin"></select>
+            <select id="fLandingAmPm"><option value="AM">AM</option><option value="PM">PM</option></select>
+          </div>
+        </div>
+        <div class="error-msg" id="err-flightTimes">Takeoff and Landing times are required.</div>
 
         <div class="duration-box">
           <span class="d-label">Flight Duration</span>
@@ -564,15 +489,13 @@
       <span class="count-pill" id="flightCount">0</span>
     </div>
     <div id="flightHistoryList"></div>
-
   </section>
 
   <!-- ============ PAGE 2: BATTERY LOG ============ -->
   <section class="page" id="page-battery">
-
     <div class="card">
       <h2 id="batteryFormTitle">New Battery Entry</h2>
-      <p class="sub">Log a charging session for a battery</p>
+      <p class="sub">Log tracking and charging history</p>
 
       <form id="batteryForm" novalidate>
         <input type="hidden" id="batteryEditId">
@@ -589,21 +512,74 @@
           <div class="error-msg" id="err-batteryPercent">Enter a valid percentage (0-100).</div>
         </div>
 
-        <div class="row-2">
+        <!-- Multi-Flight Sub-Form Elements -->
+        <div class="sub-section">
+          <div class="sub-section-title">Log Battery Flights</div>
+          
           <div class="field">
-            <label for="chargeStart">Charging Start <span class="req">*</span></label>
-            <input type="time" id="chargeStart">
+            <label for="takeoffNumber">Takeoff Number</label>
+            <select id="takeoffNumber">
+              <option value="1">Flight #1</option>
+              <option value="2">Flight #2</option>
+              <option value="3">Flight #3</option>
+              <option value="4">Flight #4</option>
+            </select>
           </div>
-          <div class="field">
-            <label for="chargeEnd">Charging End <span class="req">*</span></label>
-            <input type="time" id="chargeEnd">
-          </div>
-        </div>
-        <div class="error-msg" id="err-batteryTimes">Charging end must be required and after start time.</div>
 
-        <div class="duration-box green">
-          <span class="d-label">Charging Duration</span>
-          <span class="d-value" id="batteryDurationDisplay">00:00</span>
+          <div class="field">
+            <label>Takeoff Time</label>
+            <div class="time-picker-12h">
+              <select id="bTakeoffHr"></select>
+              <select id="bTakeoffMin"></select>
+              <select id="bTakeoffAmPm"><option value="AM">AM</option><option value="PM">PM</option></select>
+            </div>
+          </div>
+          
+          <div class="field">
+            <label>Landing Time</label>
+            <div class="time-picker-12h">
+              <select id="bLandingHr"></select>
+              <select id="bLandingMin"></select>
+              <select id="bLandingAmPm"><option value="AM">AM</option><option value="PM">PM</option></select>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-outline" style="min-height: 42px; font-size: 14px; margin: 6px 0 12px;" onclick="addSubFlight()">
+            + Add Sub-Flight Time
+          </button>
+
+          <label style="font-size: 12px; font-weight: 700; color: var(--ink-600);">Staged Flights:</label>
+          <ul class="sub-list" id="stagedFlightsList">
+            <li class="empty-state" style="padding: 10px; font-size:12px; border-style: solid;">No individual flights staged yet.</li>
+          </ul>
+        </div>
+
+        <!-- Charging Information Section (Optional) -->
+        <div class="sub-section">
+          <div class="sub-section-title">Charging Parameters</div>
+          
+          <div class="field">
+            <label>Charging Start</label>
+            <div class="time-picker-12h" data-preview="battery">
+              <select id="bChargeStartHr"></select>
+              <select id="bChargeStartMin"></select>
+              <select id="bChargeStartAmPm"><option value="AM">AM</option><option value="PM">PM</option></select>
+            </div>
+          </div>
+          
+          <div class="field">
+            <label>Charging End</label>
+            <div class="time-picker-12h" data-preview="battery">
+              <select id="bChargeEndHr"></select>
+              <select id="bChargeEndMin"></select>
+              <select id="bChargeEndAmPm"><option value="AM">AM</option><option value="PM">PM</option></select>
+            </div>
+          </div>
+          
+          <div class="duration-box green">
+            <span class="d-label">Charging Duration</span>
+            <span class="d-value" id="batteryDurationDisplay">00:00</span>
+          </div>
         </div>
 
         <div class="field">
@@ -611,7 +587,7 @@
           <textarea id="batteryRemarks" placeholder="Any notes about this battery..."></textarea>
         </div>
 
-        <button type="submit" class="btn btn-success" id="batterySaveBtn">Save Battery Log</button>
+        <button type="submit" class="btn btn-success" id="batterySaveBtn">Save Overall Battery Log</button>
         <div class="btn-secondary-row" id="batteryCancelRow" style="display:none;">
           <button type="button" class="btn btn-outline green-outline" onclick="cancelBatteryEdit()">Cancel Edit</button>
         </div>
@@ -627,17 +603,23 @@
       <span class="count-pill green" id="batteryCount">0</span>
     </div>
     <div id="batteryHistoryList"></div>
-
   </section>
-
 </main>
 
-<footer class="app-footer">Drone Logbook &middot; Works fully offline</footer>
+<!-- ============ Persistent Sticky Mobile Bottom Navigation Tab Bar ============ -->
+<nav class="mobile-nav-bar">
+  <button class="nav-item active" id="tabBtnFlight" onclick="switchTab('flight')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16.1A5 5 0 0 1 5.9 20"/><path d="M2 12.05A9 9 0 0 1 9.95 20"/><path d="M2 8V6a2 2 0 0 1 2-2h2"/><circle cx="12" cy="12" r="3"/></svg>
+    <span>Flight Log</span>
+  </button>
+  <button class="nav-item" id="tabBtnBattery" onclick="switchTab('battery')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="12" rx="2"/><line x1="22" y1="11" x2="22" y2="15"/><line x1="6" y1="11" x2="6" y2="15"/></svg>
+    <span>Battery Log</span>
+  </button>
+</nav>
 
-<!-- ============ Toast ============ -->
 <div id="toast"></div>
 
-<!-- ============ Delete confirmation modal ============ -->
 <div class="modal-overlay" id="deleteModal">
   <div class="modal-box">
     <h3>Delete this record?</h3>
@@ -650,18 +632,11 @@
 </div>
 
 <script>
-/* =========================================================
-   DRONE LOGBOOK — single-file offline app
-   Data persistence: window.localStorage
-   Keys: "drone_flight_logs", "drone_battery_logs"
-   ========================================================= */
-
-/* ---------- Storage keys ---------- */
 const FLIGHT_KEY = 'drone_flight_logs';
 const BATTERY_KEY = 'drone_battery_logs';
 
-/* pending delete tracking for modal */
 let pendingDelete = { type: null, id: null };
+let currentStagedFlights = []; 
 
 /* =========================================================
    GENERIC STORAGE HELPERS
@@ -671,7 +646,6 @@ function getRecords(key){
     const raw = localStorage.getItem(key);
     return raw ? JSON.parse(raw) : [];
   }catch(e){
-    console.error('Failed to read storage for', key, e);
     return [];
   }
 }
@@ -681,8 +655,7 @@ function saveRecords(key, records){
     localStorage.setItem(key, JSON.stringify(records));
     return true;
   }catch(e){
-    console.error('Failed to save storage for', key, e);
-    showToast('Storage error: could not save data.', 'error');
+    showToast('Storage error: could not save.', 'error');
     return false;
   }
 }
@@ -692,11 +665,100 @@ function generateId(){
 }
 
 /* =========================================================
-   TAB NAVIGATION (no page reload)
+   12-HOUR SELECT DROPDOWN POPULATORS & PARSERS
+   ========================================================= */
+function populateTimeDropdowns(){
+  const structures = [
+    ['fTakeoffHr', 'fTakeoffMin'], ['fLandingHr', 'fLandingMin'],
+    ['bTakeoffHr', 'bTakeoffMin'], ['bLandingHr', 'bLandingMin'],
+    ['bChargeStartHr', 'bChargeStartMin'], ['bChargeEndHr', 'bChargeEndMin']
+  ];
+
+  structures.forEach(([hrId, minId]) => {
+    const hrSel = document.getElementById(hrId);
+    const minSel = document.getElementById(minId);
+    
+    hrSel.innerHTML = '<option value="">Hour</option>';
+    minSel.innerHTML = '<option value="">Min</option>';
+
+    for(let h=1; h<=12; h++){
+      const val = String(h).padStart(2, '0');
+      hrSel.innerHTML += `<option value="${val}">${val}</option>`;
+    }
+    for(let m=0; m<60; m+=5){
+      const val = String(m).padStart(2, '0');
+      minSel.innerHTML += `<option value="${val}">${val}</option>`;
+    }
+  });
+}
+
+function getPickerTimeObject(prefix){
+  const hr = document.getElementById(prefix + 'Hr').value;
+  const min = document.getElementById(prefix + 'Min').value;
+  const ampm = document.getElementById(prefix + 'AmPm').value;
+  if(!hr || !min) return null;
+  return { hr, min, ampm };
+}
+
+function setPickerTimeObject(prefix, obj){
+  if(!obj){
+    document.getElementById(prefix + 'Hr').value = '';
+    document.getElementById(prefix + 'Min').value = '';
+    document.getElementById(prefix + 'AmPm').value = 'AM';
+    return;
+  }
+  document.getElementById(prefix + 'Hr').value = obj.hr;
+  document.getElementById(prefix + 'Min').value = obj.min;
+  document.getElementById(prefix + 'AmPm').value = obj.ampm;
+}
+
+function timeObjToMinutes(obj){
+  if(!obj) return null;
+  let h = parseInt(obj.hr, 10);
+  const m = parseInt(obj.min, 10);
+  if(obj.ampm === 'PM' && h < 12) h += 12;
+  if(obj.ampm === 'AM' && h === 12) h = 0;
+  return (h * 60) + m;
+}
+
+function calcObjDurationMinutes(startObj, endObj){
+  const startM = timeObjToMinutes(startObj);
+  const endM = timeObjToMinutes(endObj);
+  if(startM === null || endM === null) return null;
+  let diff = endM - startM;
+  if(diff < 0) diff += 24 * 60; 
+  return diff;
+}
+
+function formatDuration(totalMinutes){
+  if(totalMinutes === null || totalMinutes === undefined || isNaN(totalMinutes)){
+    return '00:00';
+  }
+  const h = Math.floor(totalMinutes / 60);
+  const m = totalMinutes % 60;
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+}
+
+function formatDisplayTimeObj(obj){
+  if(!obj) return '-';
+  return `${obj.hr}:${obj.min} ${obj.ampm}`;
+}
+
+function formatDisplayDate(isoDate){
+  if(!isoDate) return '-';
+  const parts = isoDate.split('-');
+  if(parts.length !== 3) return isoDate;
+  const [y, m, d] = parts;
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${d} ${months[parseInt(m, 10) - 1] || m} ${y}`;
+}
+
+/* =========================================================
+   TAB NAVIGATION & NOTIFICATIONS
    ========================================================= */
 function switchTab(tab){
   const pages = document.querySelectorAll('.page');
-  const tabs = document.querySelectorAll('.tab-btn');
+  const tabs = document.querySelectorAll('.nav-item');
   pages.forEach(p => p.classList.remove('active'));
   tabs.forEach(t => t.classList.remove('active'));
 
@@ -707,111 +769,83 @@ function switchTab(tab){
     document.getElementById('page-battery').classList.add('active');
     document.getElementById('tabBtnBattery').classList.add('active');
   }
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-/* =========================================================
-   TOAST NOTIFICATIONS
-   ========================================================= */
 let toastTimer = null;
 function showToast(message, type){
   const toast = document.getElementById('toast');
   toast.textContent = message;
-  toast.className = ''; // reset
-  toast.classList.add('show');
+  toast.className = 'show'; 
   if(type) toast.classList.add(type);
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toast.classList.remove('show');
-  }, 2600);
+  toastTimer = setTimeout(() => { toast.classList.remove('show'); }, 2600);
 }
 
 /* =========================================================
-   TIME / DURATION HELPERS
+   LIVE PREVIEWS
    ========================================================= */
-// Convert "HH:MM" time string to minutes since midnight
-function timeToMinutes(t){
-  if(!t) return null;
-  const [h, m] = t.split(':').map(Number);
-  return (h * 60) + m;
-}
-
-// Calculate duration in minutes between two HH:MM strings.
-// Returns null if either time missing or end <= start.
-function calcDurationMinutes(startStr, endStr){
-  const startM = timeToMinutes(startStr);
-  const endM = timeToMinutes(endStr);
-  if(startM === null || endM === null) return null;
-  const diff = endM - startM;
-  if(diff <= 0) return null;
-  return diff;
-}
-
-// Format minutes as HH:MM
-function formatDuration(totalMinutes){
-  if(totalMinutes === null || totalMinutes === undefined || isNaN(totalMinutes)){
-    return '00:00';
-  }
-  const h = Math.floor(totalMinutes / 60);
-  const m = totalMinutes % 60;
-  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
-}
-
-// Format ISO date (yyyy-mm-dd) to a friendlier display format
-function formatDisplayDate(isoDate){
-  if(!isoDate) return '-';
-  const parts = isoDate.split('-');
-  if(parts.length !== 3) return isoDate;
-  const [y, m, d] = parts;
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const mi = parseInt(m, 10) - 1;
-  return `${d} ${months[mi] || m} ${y}`;
-}
-
-// Format 24h time (HH:MM) into 12h display with AM/PM
-function formatDisplayTime(t){
-  if(!t) return '-';
-  const [hStr, mStr] = t.split(':');
-  let h = parseInt(hStr, 10);
-  const ampm = h >= 12 ? 'PM' : 'AM';
-  h = h % 12;
-  if(h === 0) h = 12;
-  return `${h}:${mStr} ${ampm}`;
-}
-
-/* =========================================================
-   LIVE DURATION PREVIEW (Flight form)
-   ========================================================= */
-function updateFlightDurationPreview(){
-  const start = document.getElementById('takeoffTime').value;
-  const end = document.getElementById('landingTime').value;
-  const mins = calcDurationMinutes(start, end);
+function triggerFlightPreview(){
+  const start = getPickerTimeObject('fTakeoff');
+  const end = getPickerTimeObject('fLanding');
+  const mins = calcObjDurationMinutes(start, end);
   document.getElementById('flightDurationDisplay').textContent = formatDuration(mins);
 }
 
-function updateBatteryDurationPreview(){
-  const start = document.getElementById('chargeStart').value;
-  const end = document.getElementById('chargeEnd').value;
-  const mins = calcDurationMinutes(start, end);
+function triggerBatteryPreview(){
+  const start = getPickerTimeObject('bChargeStart');
+  const end = getPickerTimeObject('bChargeEnd');
+  const mins = calcObjDurationMinutes(start, end);
   document.getElementById('batteryDurationDisplay').textContent = formatDuration(mins);
 }
 
 /* =========================================================
-   FIELD VALIDATION HELPERS
+   SUB-FLIGHT STAGING ENGINE
    ========================================================= */
-function setFieldError(inputId, errId, hasError){
-  const input = document.getElementById(inputId);
-  const err = document.getElementById(errId);
-  if(hasError){
-    input.classList.add('err');
-    err.classList.add('show');
-  } else {
-    input.classList.remove('err');
-    err.classList.remove('show');
+function addSubFlight(){
+  const num = document.getElementById('takeoffNumber').value;
+  const takeoff = getPickerTimeObject('bTakeoff');
+  const landing = getPickerTimeObject('bLanding');
+
+  if(!takeoff || !landing){
+    showToast('Select Takeoff and Landing parameters.', 'error');
+    return;
   }
+
+  const duration = calcObjDurationMinutes(takeoff, landing);
+  currentStagedFlights = currentStagedFlights.filter(f => f.num !== num);
+
+  currentStagedFlights.push({ num, takeoff, landing, duration });
+  currentStagedFlights.sort((a,b) => Number(a.num) - Number(b.num));
+
+  setPickerTimeObject('bTakeoff', null);
+  setPickerTimeObject('bLanding', null);
+  
+  renderStagedFlights();
+  showToast(`Flight #${num} added!`, 'success');
 }
 
-function clearAllErrors(ids){
-  ids.forEach(pair => setFieldError(pair[0], pair[1], false));
+function removeStagedFlight(index){
+  currentStagedFlights.splice(index, 1);
+  renderStagedFlights();
+}
+
+function renderStagedFlights(){
+  const container = document.getElementById('stagedFlightsList');
+  if(currentStagedFlights.length === 0){
+    container.innerHTML = '<li class="empty-state" style="padding:10px; font-size:12px; border-style:solid;">No individual flights staged yet.</li>';
+    return;
+  }
+
+  container.innerHTML = currentStagedFlights.map((f, i) => `
+    <li class="sub-list-item">
+      <div>
+        <strong>Flight #${f.num}:</strong> ${f.takeoff.hr}:${f.takeoff.min} ${f.takeoff.ampm} → ${f.landing.hr}:${f.landing.min} ${f.landing.ampm}
+        <span style="color:var(--blue-700); font-weight:700; margin-left:6px;">(${formatDuration(f.duration)})</span>
+      </div>
+      <button type="button" class="remove-btn" onclick="removeStagedFlight(${i})">Delete</button>
+    </li>
+  `).join('');
 }
 
 /* =========================================================
@@ -819,12 +853,11 @@ function clearAllErrors(ids){
    ========================================================= */
 function validateFlightForm(){
   let valid = true;
-
   const pilot = document.getElementById('pilotName').value.trim();
   const date = document.getElementById('flightDate').value;
   const location = document.getElementById('flightLocation').value.trim();
-  const takeoff = document.getElementById('takeoffTime').value;
-  const landing = document.getElementById('landingTime').value;
+  const takeoff = getPickerTimeObject('fTakeoff');
+  const landing = getPickerTimeObject('fLanding');
 
   setFieldError('pilotName', 'err-pilotName', pilot === '');
   if(pilot === '') valid = false;
@@ -835,44 +868,27 @@ function validateFlightForm(){
   setFieldError('flightLocation', 'err-flightLocation', location === '');
   if(location === '') valid = false;
 
-  // Time validation: both required, landing must be after takeoff
   const timesErr = document.getElementById('err-flightTimes');
-  const takeoffInput = document.getElementById('takeoffTime');
-  const landingInput = document.getElementById('landingTime');
-  let timeError = false;
-
-  if(takeoff === '' || landing === ''){
-    timeError = true;
-  } else if(calcDurationMinutes(takeoff, landing) === null){
-    timeError = true;
-  }
-
-  if(timeError){
-    takeoffInput.classList.add('err');
-    landingInput.classList.add('err');
+  if(!takeoff || !landing){
     timesErr.classList.add('show');
     valid = false;
   } else {
-    takeoffInput.classList.remove('err');
-    landingInput.classList.remove('err');
     timesErr.classList.remove('show');
   }
-
   return valid;
 }
 
 function handleFlightSubmit(e){
   e.preventDefault();
-
   if(!validateFlightForm()){
-    showToast('Please fix the highlighted fields.', 'error');
+    showToast('Please fix required fields.', 'error');
     return;
   }
 
   const editId = document.getElementById('flightEditId').value;
-  const takeoff = document.getElementById('takeoffTime').value;
-  const landing = document.getElementById('landingTime').value;
-  const durationMinutes = calcDurationMinutes(takeoff, landing);
+  const takeoff = getPickerTimeObject('fTakeoff');
+  const landing = getPickerTimeObject('fLanding');
+  const durationMinutes = calcObjDurationMinutes(takeoff, landing);
 
   const record = {
     id: editId || generateId(),
@@ -880,22 +896,17 @@ function handleFlightSubmit(e){
     date: document.getElementById('flightDate').value,
     location: document.getElementById('flightLocation').value.trim(),
     areaCovered: document.getElementById('areaCovered').value.trim(),
-    takeoffTime: takeoff,
-    landingTime: landing,
+    takeoffTimeObj: takeoff,
+    landingTimeObj: landing,
     durationMinutes: durationMinutes,
     createdAt: editId ? getRecords(FLIGHT_KEY).find(r => r.id === editId)?.createdAt || Date.now() : Date.now()
   };
 
   let records = getRecords(FLIGHT_KEY);
-
-  if(editId){
-    records = records.map(r => r.id === editId ? record : r);
-  } else {
-    records.push(record);
-  }
+  records = editId ? records.map(r => r.id === editId ? record : r) : [...records, record];
 
   saveRecords(FLIGHT_KEY, records);
-  showToast(editId ? 'Flight updated successfully!' : 'Flight saved successfully!', 'success');
+  showToast(editId ? 'Flight updated!' : 'Flight saved!', 'success');
   resetFlightForm();
   renderFlightHistory();
 }
@@ -907,23 +918,19 @@ function resetFlightForm(){
   document.getElementById('flightFormTitle').textContent = 'New Flight Entry';
   document.getElementById('flightCancelRow').style.display = 'none';
   document.getElementById('flightDurationDisplay').textContent = '00:00';
+  setPickerTimeObject('fTakeoff', null);
+  setPickerTimeObject('fLanding', null);
+  
   clearAllErrors([
-    ['pilotName','err-pilotName'],
-    ['flightDate','err-flightDate'],
-    ['flightLocation','err-flightLocation']
+    ['pilotName','err-pilotName'], ['flightDate','err-flightDate'], ['flightLocation','err-flightLocation']
   ]);
-  document.getElementById('takeoffTime').classList.remove('err');
-  document.getElementById('landingTime').classList.remove('err');
   document.getElementById('err-flightTimes').classList.remove('show');
 }
 
-function cancelFlightEdit(){
-  resetFlightForm();
-}
+function cancelFlightEdit(){ resetFlightForm(); }
 
 function editFlight(id){
-  const records = getRecords(FLIGHT_KEY);
-  const record = records.find(r => r.id === id);
+  const record = getRecords(FLIGHT_KEY).find(r => r.id === id);
   if(!record) return;
 
   document.getElementById('flightEditId').value = record.id;
@@ -931,9 +938,10 @@ function editFlight(id){
   document.getElementById('flightDate').value = record.date;
   document.getElementById('flightLocation').value = record.location;
   document.getElementById('areaCovered').value = record.areaCovered || '';
-  document.getElementById('takeoffTime').value = record.takeoffTime;
-  document.getElementById('landingTime').value = record.landingTime;
-  updateFlightDurationPreview();
+  
+  setPickerTimeObject('fTakeoff', record.takeoffTimeObj);
+  setPickerTimeObject('fLanding', record.landingTimeObj);
+  triggerFlightPreview();
 
   document.getElementById('flightSaveBtn').textContent = 'Update Flight';
   document.getElementById('flightFormTitle').textContent = 'Edit Flight Entry';
@@ -943,25 +951,15 @@ function editFlight(id){
   document.querySelector('#page-flight .card').scrollIntoView({ behavior:'smooth', block:'start' });
 }
 
-function deleteFlight(id){
-  pendingDelete = { type: 'flight', id };
-  openDeleteModal();
-}
+function deleteFlight(id){ pendingDelete = { type: 'flight', id }; openDeleteModal(); }
 
 function renderFlightHistory(){
   const container = document.getElementById('flightHistoryList');
-  let records = getRecords(FLIGHT_KEY);
-
-  // Newest first: sort by date desc, then createdAt desc
-  records = records.slice().sort((a, b) => {
-    if(a.date !== b.date) return b.date.localeCompare(a.date);
-    return (b.createdAt || 0) - (a.createdAt || 0);
-  });
+  let records = getRecords(FLIGHT_KEY).sort((a,b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
 
   document.getElementById('flightCount').textContent = records.length;
-
   if(records.length === 0){
-    container.innerHTML = '<div class="empty-state">No flights logged yet. Your saved flights will appear here.</div>';
+    container.innerHTML = '<div class="empty-state">No flights logged yet.</div>';
     return;
   }
 
@@ -976,9 +974,9 @@ function renderFlightHistory(){
       </div>
       <div class="record-grid">
         <div class="record-item"><div class="k">Location</div><div class="v">${escapeHtml(r.location)}</div></div>
-        <div class="record-item"><div class="k">Area Covered</div><div class="v">${r.areaCovered ? escapeHtml(r.areaCovered) : '-'}</div></div>
-        <div class="record-item"><div class="k">Takeoff</div><div class="v">${formatDisplayTime(r.takeoffTime)}</div></div>
-        <div class="record-item"><div class="k">Landing</div><div class="v">${formatDisplayTime(r.landingTime)}</div></div>
+        <div class="record-item"><div class="k">Area</div><div class="v">${r.areaCovered ? escapeHtml(r.areaCovered) : '-'}</div></div>
+        <div class="record-item"><div class="k">Takeoff</div><div class="v">${formatDisplayTimeObj(r.takeoffTimeObj)}</div></div>
+        <div class="record-item"><div class="k">Landing</div><div class="v">${formatDisplayTimeObj(r.landingTimeObj)}</div></div>
       </div>
       <div class="record-actions">
         <button class="btn-edit" onclick="editFlight('${r.id}')">Edit</button>
@@ -991,81 +989,61 @@ function renderFlightHistory(){
 /* =========================================================
    BATTERY LOG — CRUD
    ========================================================= */
+function setFieldError(inputId, errId, hasError){
+  const input = document.getElementById(inputId);
+  const err = document.getElementById(errId);
+  if(hasError && err) { input.classList.add('err'); err.classList.add('show'); }
+  else if(err) { input.classList.remove('err'); err.classList.remove('show'); }
+}
+
+function clearAllErrors(ids){ ids.forEach(pair => setFieldError(pair[0], pair[1], false)); }
+
 function validateBatteryForm(){
   let valid = true;
-
   const name = document.getElementById('batteryName').value.trim();
   const percentRaw = document.getElementById('batteryPercent').value;
-  const percent = percentRaw === '' ? NaN : Number(percentRaw);
-  const start = document.getElementById('chargeStart').value;
-  const end = document.getElementById('chargeEnd').value;
 
   setFieldError('batteryName', 'err-batteryName', name === '');
   if(name === '') valid = false;
 
-  const percentInvalid = percentRaw === '' || isNaN(percent) || percent < 0 || percent > 100;
+  const percentInvalid = percentRaw === '' || isNaN(percentRaw) || Number(percentRaw) < 0 || Number(percentRaw) > 100;
   setFieldError('batteryPercent', 'err-batteryPercent', percentInvalid);
   if(percentInvalid) valid = false;
-
-  const timesErr = document.getElementById('err-batteryTimes');
-  const startInput = document.getElementById('chargeStart');
-  const endInput = document.getElementById('chargeEnd');
-  let timeError = false;
-
-  if(start === '' || end === ''){
-    timeError = true;
-  } else if(calcDurationMinutes(start, end) === null){
-    timeError = true;
-  }
-
-  if(timeError){
-    startInput.classList.add('err');
-    endInput.classList.add('err');
-    timesErr.classList.add('show');
-    valid = false;
-  } else {
-    startInput.classList.remove('err');
-    endInput.classList.remove('err');
-    timesErr.classList.remove('show');
-  }
 
   return valid;
 }
 
 function handleBatterySubmit(e){
   e.preventDefault();
-
   if(!validateBatteryForm()){
-    showToast('Please fix the highlighted fields.', 'error');
+    showToast('Please fix highlighted fields.', 'error');
     return;
   }
 
   const editId = document.getElementById('batteryEditId').value;
-  const start = document.getElementById('chargeStart').value;
-  const end = document.getElementById('chargeEnd').value;
-  const durationMinutes = calcDurationMinutes(start, end);
+  const chargeStart = getPickerTimeObject('bChargeStart');
+  const chargeEnd = getPickerTimeObject('bChargeEnd');
+  const chargeDurationMinutes = calcObjDurationMinutes(chargeStart, chargeEnd);
+  const overallFlightMins = currentStagedFlights.reduce((acc, curr) => acc + (curr.duration || 0), 0);
 
   const record = {
     id: editId || generateId(),
     batteryName: document.getElementById('batteryName').value.trim(),
     percent: document.getElementById('batteryPercent').value.trim(),
-    chargeStart: start,
-    chargeEnd: end,
-    durationMinutes: durationMinutes,
+    chargeStartObj: chargeStart,
+    chargeEndObj: chargeEnd,
+    chargeDurationMinutes: chargeDurationMinutes,
+    flights: [...currentStagedFlights], 
+    totalFlightMinutes: overallFlightMins,
     remarks: document.getElementById('batteryRemarks').value.trim(),
     createdAt: editId ? getRecords(BATTERY_KEY).find(r => r.id === editId)?.createdAt || Date.now() : Date.now()
   };
 
   let records = getRecords(BATTERY_KEY);
-
-  if(editId){
-    records = records.map(r => r.id === editId ? record : r);
-  } else {
-    records.push(record);
-  }
+  records = editId ? records.map(r => r.id === editId ? record : r) : [...records, record];
 
   saveRecords(BATTERY_KEY, records);
-  showToast(editId ? 'Battery log updated!' : 'Battery log saved!', 'success');
+  showToast(editId ? 'Battery updated!' : 'Battery saved!', 'success');
   resetBatteryForm();
   renderBatteryHistory();
 }
@@ -1073,35 +1051,38 @@ function handleBatterySubmit(e){
 function resetBatteryForm(){
   document.getElementById('batteryForm').reset();
   document.getElementById('batteryEditId').value = '';
-  document.getElementById('batterySaveBtn').textContent = 'Save Battery Log';
+  document.getElementById('batterySaveBtn').textContent = 'Save Overall Battery Log';
   document.getElementById('batteryFormTitle').textContent = 'New Battery Entry';
   document.getElementById('batteryCancelRow').style.display = 'none';
   document.getElementById('batteryDurationDisplay').textContent = '00:00';
-  clearAllErrors([
-    ['batteryName','err-batteryName'],
-    ['batteryPercent','err-batteryPercent']
-  ]);
-  document.getElementById('chargeStart').classList.remove('err');
-  document.getElementById('chargeEnd').classList.remove('err');
-  document.getElementById('err-batteryTimes').classList.remove('show');
+  
+  setPickerTimeObject('bTakeoff', null);
+  setPickerTimeObject('bLanding', null);
+  setPickerTimeObject('bChargeStart', null);
+  setPickerTimeObject('bChargeEnd', null);
+
+  currentStagedFlights = [];
+  renderStagedFlights();
+  clearAllErrors([['batteryName','err-batteryName'], ['batteryPercent','err-batteryPercent']]);
 }
 
-function cancelBatteryEdit(){
-  resetBatteryForm();
-}
+function cancelBatteryEdit(){ resetBatteryForm(); }
 
 function editBattery(id){
-  const records = getRecords(BATTERY_KEY);
-  const record = records.find(r => r.id === id);
+  const record = getRecords(BATTERY_KEY).find(r => r.id === id);
   if(!record) return;
 
   document.getElementById('batteryEditId').value = record.id;
   document.getElementById('batteryName').value = record.batteryName;
   document.getElementById('batteryPercent').value = record.percent;
-  document.getElementById('chargeStart').value = record.chargeStart;
-  document.getElementById('chargeEnd').value = record.chargeEnd;
+  
+  setPickerTimeObject('bChargeStart', record.chargeStartObj);
+  setPickerTimeObject('bChargeEnd', record.chargeEndObj);
   document.getElementById('batteryRemarks').value = record.remarks || '';
-  updateBatteryDurationPreview();
+  
+  currentStagedFlights = record.flights ? [...record.flights] : [];
+  renderStagedFlights();
+  triggerBatteryPreview();
 
   document.getElementById('batterySaveBtn').textContent = 'Update Battery Log';
   document.getElementById('batteryFormTitle').textContent = 'Edit Battery Entry';
@@ -1111,187 +1092,134 @@ function editBattery(id){
   document.querySelector('#page-battery .card').scrollIntoView({ behavior:'smooth', block:'start' });
 }
 
-function deleteBattery(id){
-  pendingDelete = { type: 'battery', id };
-  openDeleteModal();
-}
+function deleteBattery(id){ pendingDelete = { type: 'battery', id }; openDeleteModal(); }
 
 function renderBatteryHistory(){
   const container = document.getElementById('batteryHistoryList');
-  let records = getRecords(BATTERY_KEY);
-
-  // Newest first by creation time
-  records = records.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
+  let records = getRecords(BATTERY_KEY).sort((a,b) => b.createdAt - a.createdAt);
   document.getElementById('batteryCount').textContent = records.length;
 
   if(records.length === 0){
-    container.innerHTML = '<div class="empty-state">No battery logs yet. Your saved charging sessions will appear here.</div>';
+    container.innerHTML = '<div class="empty-state">No battery logs yet.</div>';
     return;
   }
 
-  container.innerHTML = records.map(r => `
-    <div class="record-card battery">
-      <div class="record-top">
-        <div>
-          <div class="record-name">${escapeHtml(r.batteryName)}</div>
-          <div class="record-date">${r.percent}% battery</div>
+  container.innerHTML = records.map(r => {
+    let flightsHtml = '<div class="nested-flights"><div class="k" style="font-size:10px; margin-bottom:4px;">Logged Flights:</div>';
+    if(r.flights && r.flights.length > 0){
+      flightsHtml += r.flights.map(f => `
+        <div class="nested-flight-row">
+          <span>Flight #${f.num}: ${f.takeoff.hr}:${f.takeoff.min} ${f.takeoff.ampm} - ${f.landing.hr}:${f.landing.min} ${f.landing.ampm}</span>
+          <strong>(${formatDuration(f.duration)})</strong>
         </div>
-        <span class="duration-chip green">${formatDuration(r.durationMinutes)}</span>
+      `).join('');
+    } else {
+      flightsHtml += '<div style="font-size:12px; color:var(--ink-400)">No airtime logged.</div>';
+    }
+    flightsHtml += '</div>';
+
+    return `
+      <div class="record-card battery">
+        <div class="record-top">
+          <div>
+            <div class="record-name">${escapeHtml(r.batteryName)}</div>
+            <div class="record-date">${r.percent}% battery</div>
+          </div>
+          <div class="duration-container">
+            <span class="duration-chip">✈ Airtime: ${formatDuration(r.totalFlightMinutes)}</span>
+            <span class="duration-chip green">⚡ Charge: ${formatDuration(r.chargeDurationMinutes)}</span>
+          </div>
+        </div>
+        <div class="record-grid">
+          <div class="record-item"><div class="k">Charge Start</div><div class="v">${formatDisplayTimeObj(r.chargeStartObj)}</div></div>
+          <div class="record-item"><div class="k">Charge End</div><div class="v">${formatDisplayTimeObj(r.chargeEndObj)}</div></div>
+          <div class="record-item full">${flightsHtml}</div>
+          ${r.remarks ? `<div class="record-item full"><div class="k">Remarks</div><div class="v">${escapeHtml(r.remarks)}</div></div>` : ''}
+        </div>
+        <div class="record-actions">
+          <button class="btn-edit" onclick="editBattery('${r.id}')">Edit</button>
+          <button class="btn-delete" onclick="deleteBattery('${r.id}')">Delete</button>
+        </div>
       </div>
-      <div class="record-grid">
-        <div class="record-item"><div class="k">Charge Start</div><div class="v">${formatDisplayTime(r.chargeStart)}</div></div>
-        <div class="record-item"><div class="k">Charge End</div><div class="v">${formatDisplayTime(r.chargeEnd)}</div></div>
-        ${r.remarks ? `<div class="record-item full"><div class="k">Remarks</div><div class="v">${escapeHtml(r.remarks)}</div></div>` : ''}
-      </div>
-      <div class="record-actions">
-        <button class="btn-edit" onclick="editBattery('${r.id}')">Edit</button>
-        <button class="btn-delete" onclick="deleteBattery('${r.id}')">Delete</button>
-      </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 /* =========================================================
-   DELETE CONFIRMATION MODAL
+   MODALS & CSV SYSTEM
    ========================================================= */
-function openDeleteModal(){
-  document.getElementById('deleteModal').classList.add('show');
-}
-
-function closeDeleteModal(){
-  document.getElementById('deleteModal').classList.remove('show');
-  pendingDelete = { type: null, id: null };
-}
+function openDeleteModal(){ document.getElementById('deleteModal').classList.add('show'); }
+function closeDeleteModal(){ document.getElementById('deleteModal').classList.remove('show'); pendingDelete = { type: null, id: null }; }
 
 function confirmDelete(){
   const { type, id } = pendingDelete;
-  if(!type || !id){ closeDeleteModal(); return; }
-
   if(type === 'flight'){
-    let records = getRecords(FLIGHT_KEY);
-    records = records.filter(r => r.id !== id);
-    saveRecords(FLIGHT_KEY, records);
+    saveRecords(FLIGHT_KEY, getRecords(FLIGHT_KEY).filter(r => r.id !== id));
     renderFlightHistory();
-    showToast('Flight record deleted.', 'info');
   } else if(type === 'battery'){
-    let records = getRecords(BATTERY_KEY);
-    records = records.filter(r => r.id !== id);
-    saveRecords(BATTERY_KEY, records);
+    saveRecords(BATTERY_KEY, getRecords(BATTERY_KEY).filter(r => r.id !== id));
     renderBatteryHistory();
-    showToast('Battery record deleted.', 'info');
   }
-
   closeDeleteModal();
+  showToast('Record deleted.', 'info');
 }
 
-/* =========================================================
-   CSV EXPORT
-   ========================================================= */
-function csvEscape(value){
-  if(value === null || value === undefined) value = '';
-  const str = String(value);
-  if(/[",\n]/.test(str)){
-    return '"' + str.replace(/"/g, '""') + '"';
-  }
-  return str;
+function csvEscape(v){
+  const str = String(v || '');
+  return /[",\n]/.test(str) ? '"' + str.replace(/"/g, '""') + '"' : str;
 }
 
 function downloadCSV(filename, csvContent){
   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
-  link.href = url;
-  link.setAttribute('download', filename);
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  link.href = url; link.setAttribute('download', filename);
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
 }
 
 function exportCSV(type){
   if(type === 'flight'){
-    const records = getRecords(FLIGHT_KEY).slice().sort((a,b) => {
-      if(a.date !== b.date) return b.date.localeCompare(a.date);
-      return (b.createdAt||0) - (a.createdAt||0);
-    });
-
-    if(records.length === 0){
-      showToast('No flight records to export.', 'info');
-      return;
-    }
-
-    const headers = ['Pilot Name','Date','Location','Area Covered','Takeoff Time','Landing Time','Flight Duration (HH:MM)'];
-    const rows = records.map(r => [
-      r.pilotName, r.date, r.location, r.areaCovered || '', r.takeoffTime, r.landingTime, formatDuration(r.durationMinutes)
-    ]);
-
-    const csv = [headers, ...rows].map(row => row.map(csvEscape).join(',')).join('\n');
-    downloadCSV('flight_log.csv', csv);
-    showToast('Flight CSV exported!', 'success');
-
-  } else if(type === 'battery'){
-    const records = getRecords(BATTERY_KEY).slice().sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
-
-    if(records.length === 0){
-      showToast('No battery records to export.', 'info');
-      return;
-    }
-
-    const headers = ['Battery Name','Battery %','Charging Start','Charging End','Charging Duration (HH:MM)','Remarks'];
-    const rows = records.map(r => [
-      r.batteryName, r.percent, r.chargeStart, r.chargeEnd, formatDuration(r.durationMinutes), r.remarks || ''
-    ]);
-
-    const csv = [headers, ...rows].map(row => row.map(csvEscape).join(',')).join('\n');
-    downloadCSV('battery_log.csv', csv);
-    showToast('Battery CSV exported!', 'success');
+    const records = getRecords(FLIGHT_KEY);
+    if(records.length === 0) return showToast('No records to export.', 'info');
+    const headers = ['Pilot Name','Date','Location','Area Covered','Takeoff','Landing','Duration'];
+    const rows = records.map(r => [r.pilotName, r.date, r.location, r.areaCovered, formatDisplayTimeObj(r.takeoffTimeObj), formatDisplayTimeObj(r.landingTimeObj), formatDuration(r.durationMinutes)]);
+    downloadCSV('flight_log.csv', [headers, ...rows].map(row => row.map(csvEscape).join(',')).join('\n'));
+  } else {
+    const records = getRecords(BATTERY_KEY);
+    if(records.length === 0) return showToast('No records to export.', 'info');
+    const headers = ['Battery Name','Battery %','Total Combined Airtime','Charge Duration','Remarks'];
+    const rows = records.map(r => [r.batteryName, r.percent, formatDuration(r.totalFlightMinutes), formatDuration(r.chargeDurationMinutes), r.remarks]);
+    downloadCSV('battery_log.csv', [headers, ...rows].map(row => row.map(csvEscape).join(',')).join('\n'));
   }
+  showToast('CSV exported!', 'success');
 }
 
-/* =========================================================
-   UTIL: escape HTML to prevent injection when rendering
-   ========================================================= */
 function escapeHtml(str){
-  if(str === null || str === undefined) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 /* =========================================================
-   INIT
+   INITIALIZATION
    ========================================================= */
 function init(){
-  // Default date field to today for convenience
+  populateTimeDropdowns();
+  
   const today = new Date().toISOString().split('T')[0];
-  document.getElementById('flightDate').value = today;
+  if(document.getElementById('flightDate')) document.getElementById('flightDate').value = today;
 
-  // Form submit handlers
   document.getElementById('flightForm').addEventListener('submit', handleFlightSubmit);
   document.getElementById('batteryForm').addEventListener('submit', handleBatterySubmit);
 
-  // Live duration preview listeners
-  document.getElementById('takeoffTime').addEventListener('input', updateFlightDurationPreview);
-  document.getElementById('landingTime').addEventListener('input', updateFlightDurationPreview);
-  document.getElementById('chargeStart').addEventListener('input', updateBatteryDurationPreview);
-  document.getElementById('chargeEnd').addEventListener('input', updateBatteryDurationPreview);
+  document.querySelectorAll('[data-preview="flight"] select').forEach(s => s.addEventListener('change', triggerFlightPreview));
+  document.querySelectorAll('[data-preview="battery"] select').forEach(s => s.addEventListener('change', triggerBatteryPreview));
 
-  // Close modal when tapping the overlay background
-  document.getElementById('deleteModal').addEventListener('click', function(e){
-    if(e.target === this) closeDeleteModal();
-  });
+  document.getElementById('deleteModal').addEventListener('click', function(e){ if(e.target === this) closeDeleteModal(); });
 
-  // Initial render from Local Storage
   renderFlightHistory();
   renderBatteryHistory();
 }
 
 document.addEventListener('DOMContentLoaded', init);
 </script>
-
 </body>
 </html>
